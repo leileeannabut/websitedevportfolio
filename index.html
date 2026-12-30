@@ -247,15 +247,15 @@ html{overflow-x:hidden}
 }
 #about p{max-width:76ch}
 @media(max-width:680px){#lattivo{padding-block:68px}}
-/* Legal Support Help */
-#lsh h2,#lsh>p{text-align:center}
-#lsh h2::after,#lsh>p{margin-inline:auto}
-#lsh .wide{margin-top:40px}
-#lsh .wide .shot img{display:block;width:100%;height:auto}
+/* agency work */
+#agency h2,#agency>p{text-align:center}
+#agency h2::after,#agency>p{margin-inline:auto}
+#agency .wide{margin-top:40px}
+#agency .wide .shot img{display:block;width:100%;height:auto}
 #tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 36px;margin-top:18px}
 #tracks strong{display:block;font-weight:700}
 #tracks p{max-width:none}
-#lshwork{margin-top:36px}
+#agencywork{margin-top:36px}
 /* intake form */
 nav div{align-items:center}
 nav .admin{border:2px solid #10283d;border-radius:999px;padding:1px 18px}
@@ -291,7 +291,7 @@ nav .admin:hover{background:#10283d;color:#fff;text-decoration:none}
 <div class="top">
 <nav class="wrap">
   <b>Lei Lee Ann Grospe Abut</b>
-  <div><a href="#work">Work</a><a href="#lsh">LSH</a><a href="#lattivo">Lattivo</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a class="admin" href="https://lattivo.thevirtualcircle.workers.dev/studio.html#website" target="_blank" rel="noopener">Admin</a></div>
+  <div><a href="#work">Work</a><a href="#agency">Agency</a><a href="#lattivo">Lattivo</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a class="admin" href="https://lattivo.thevirtualcircle.workers.dev/studio.html#website" target="_blank" rel="noopener">Admin</a></div>
 </nav>
 
 <header class="wrap hero">
@@ -333,21 +333,21 @@ nav .admin:hover{background:#10283d;color:#fff;text-decoration:none}
   </div>
 </section>
 
-<section class="wrap" id="lsh">
-  <h2>Legal Support Help</h2>
-  <p>Training platforms and team tools I built for Legal Support Help. They need a sign-in, so here is a look at each one.</p>
+<section class="wrap" id="agency">
+  <h2>Built for an Agency</h2>
+  <p>Training platforms and team tools I built for an agency. They need a sign-in, so here is a look at each one.</p>
   <article class="proto wide">
-    <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="shots/lsh-academy-index.jpg" alt="Screenshot of the LSH Academy Index with its practice tools and training tracks" loading="lazy"></figure>
-    <h3>LSH Academy Index</h3>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="shots/academy-index.jpg" alt="Screenshot of the Academy Index with its practice tools and training tracks" loading="lazy"></figure>
+    <h3>Academy Index</h3>
     <p>One sign-in opens every training track, plus the practice tools.</p>
     <div id="tracks"></div>
   </article>
   <article class="proto wide">
-    <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="shots/lsh-devbox.jpg" alt="Screenshot of LSH Devbox with its groups of practice prototypes" loading="lazy"></figure>
-    <h3>LSH Devbox</h3>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="shots/devbox.jpg" alt="Screenshot of Devbox with its groups of practice prototypes" loading="lazy"></figure>
+    <h3>Devbox</h3>
     <p>Practice prototypes of the software legal teams use, from case systems and phones to medical records and court sites.</p>
   </article>
-  <div class="protos" id="lshwork"></div>
+  <div class="protos" id="agencywork"></div>
 </section>
 
 <section class="wrap" id="lattivo">
@@ -430,16 +430,16 @@ const projects = [
   {name:"Tomo Moto", kind:"Event landing page", text:"Album release party page with RSVP, a Spotify player and the run of show.", url:"https://tomo-moto-landing-page.eh2homes.workers.dev/#the-night"},
   {name:"Growth OS", kind:"Web app for virtual assistants", text:"My web app built for virtual assistants.", url:"https://thevirtualcircle-freelancegrowthos.thevirtualcircle.workers.dev/"}
 ];
-// Legal Support Help work. These need a sign-in, so they show a screenshot and no link
-const lsh = [
-  {name:"LSH Nexus", text:"Learning hub for legal support trainees, with guided modules, recorded lectures and progress tracking."},
-  {name:"LSH Atlas", text:"SOPs, training videos and know-how from the LSH virtual assistant community."},
-  {name:"LSH CommX", text:"Training phone for reception, calendar and intake mock calls, recorded and graded."},
+// Agency work. These need a sign-in, so they show a screenshot and no link
+const agency = [
+  {name:"Nexus", text:"Learning hub for legal support trainees, with guided modules, recorded lectures and progress tracking."},
+  {name:"Atlas", text:"SOPs, training videos and know-how from the agency’s virtual assistant community."},
+  {name:"CommX", text:"Training phone for reception, calendar and intake mock calls, recorded and graded."},
   {name:"TrainerPulse", text:"Workspace for the training team, with attendance, scores, a calendar and surveys."},
   {name:"TalentFlow HR", text:"Hiring workspace with CV review, interview scheduling and a dashboard of every stage."},
-  {name:"LSH LeadEngine", text:"Team workspace for finding, sorting and following up on law firm leads."},
-  {name:"LSH HR Mock Calls", text:"Practice interview calls for applicants, with a live or AI caller."},
-  {name:"VA Life Bingo", text:"Party game for the 2026 LSH VA Awards Night, with a different card for every guest."}
+  {name:"LeadEngine", text:"Team workspace for finding, sorting and following up on law firm leads."},
+  {name:"HR Mock Calls", text:"Practice interview calls for applicants, with a live or AI caller."},
+  {name:"VA Life Bingo", text:"Party game for the agency’s 2026 awards night, with a different card for every guest."}
 ];
 const tracks = {
   "Personal injury": "Legal VA Foundational, Medsum & Demand, Case Management, Property Damage Claims, Health Subro, Lien Verification, Settlement and Liens Specialist",
@@ -457,7 +457,7 @@ document.getElementById("protos").innerHTML = prototypes.map(p => `
   <article class="proto"><figure class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="shots/${slug(p.name)}.jpg" alt="Screenshot of ${p.name}" loading="lazy" onerror="this.closest('figure').remove()"></div></figure><h3>${p.name}</h3><p>${p.text}</p>${
     p.url ? `<a class="url" href="${p.url}" target="_blank" rel="noopener">View prototype</a>` : '<span class="url pending">Link coming soon</span>'}</article>`).join("");
 document.getElementById("tracks").innerHTML = Object.entries(tracks).map(([k, v]) => `<p><strong>${k}</strong>${v}</p>`).join("");
-document.getElementById("lshwork").innerHTML = lsh.map(p => `
+document.getElementById("agencywork").innerHTML = agency.map(p => `
   <article class="proto"><figure class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="shots/${slug(p.name)}.jpg" alt="Screenshot of ${p.name}" loading="lazy" onerror="this.closest('figure').remove()"></div></figure><h3>${p.name}</h3><p>${p.text}</p></article>`).join("");
 document.getElementById("projects").innerHTML = projects.map(p => `
   <article class="row">
