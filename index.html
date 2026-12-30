@@ -247,13 +247,40 @@ html{overflow-x:hidden}
 }
 #about p{max-width:76ch}
 @media(max-width:680px){#lattivo{padding-block:68px}}
+/* intake form */
+nav .admin{border:2px solid #10283d;border-radius:999px;padding:1px 18px}
+nav .admin:hover{background:#10283d;color:#fff;text-decoration:none}
+#start{scroll-margin-top:0}
+#intake,#sent{max-width:980px;margin:auto;background:#fff;border:3px solid #10283d;border-radius:26px;box-shadow:10px 10px 0 #ffcf24;padding:clamp(24px,4vw,52px)}
+#intake{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+#intake .lead,#intake .all{grid-column:1/-1}
+#intake label{display:grid;gap:6px;align-content:start;font-weight:700}
+#intake small{font-weight:400;font-size:.9em}
+#intake label:has(small){grid-template-columns:auto 1fr;column-gap:7px}
+#intake label:has(small) input{grid-column:1/-1}
+#intake input,#intake select,#intake textarea{width:100%;min-height:52px;padding:11px 16px;border:2px solid #7d95a8;border-radius:12px;background:#fdfdfc;color:#10283d;font:400 1rem/1.5 "Jost",system-ui,sans-serif}
+#intake textarea{resize:vertical}
+#intake :is(input,select,textarea):focus-visible{outline:3px solid #14567f;outline-offset:2px}
+#intake [aria-invalid=true]{border-color:#b3261e}
+#intake .tick{grid-template-columns:26px 1fr;gap:14px;font-weight:400;cursor:pointer}
+#intake .tick input{width:26px;min-height:26px;height:26px;margin-top:2px;padding:0;accent-color:#14567f}
+#intake .hp{position:absolute;left:-9999px}
+#said{color:#b3261e;font-weight:700}
+#said:not(:empty){margin-bottom:16px}
+#intake .btn{cursor:pointer;margin:0}
+#intake .btn:disabled{opacity:.6;cursor:default}
+#sent{text-align:center}
+#sent h3{font-size:2.4rem;margin-bottom:10px}
+#sent:focus{outline:none}
+#intake[hidden],#sent[hidden]{display:none}
+@media(max-width:680px){#intake{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="top">
 <nav class="wrap">
   <b>Lei Lee Ann Grospe Abut</b>
-  <div><a href="#work">Work</a><a href="#lattivo">Lattivo</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div><a href="#work">Work</a><a href="#lattivo">Lattivo</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a class="admin" href="https://lattivo.thevirtualcircle.workers.dev/studio.html#website" target="_blank" rel="noopener">Admin</a></div>
 </nav>
 
 <header class="wrap hero">
@@ -263,7 +290,7 @@ html{overflow-x:hidden}
   <h1 class="name">Lei Lee Ann<span>Grospe Abut</span></h1>
   <h2 class="tag">Websites And Web Apps That Go Live.</h2>
   <p>I design, build and deploy sites for small businesses, teams hiring a developer, and clients working from anywhere.</p>
-  <a class="btn solid" href="#contact">Start a project</a>
+  <a class="btn solid" href="#start">Start a project</a>
   <a class="btn" href="#work">See my work</a>
   </div>
   <!-- Put your photo in the same folder as this page and name it lei-photo.jpg -->
@@ -329,6 +356,28 @@ html{overflow-x:hidden}
   <h2>About Me</h2>
   <p>I’m a self-taught freelance web developer in North Caloocan City, Philippines, building since 2022. I work with AI-assisted development, GitHub and Cloudflare Pages and Workers. My background in operations and legal case management helps me understand how a business actually runs before I build for it.</p>
 </section>
+
+<section class="band" id="start">
+  <div class="wrap">
+    <h2>Start Your Project</h2>
+    <form id="intake" novalidate>
+      <p class="lead">Tell me what you need and I’ll reply by email.</p>
+      <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+      <label>Business name <small>(optional)</small><input name="business" autocomplete="organization" maxlength="100"></label>
+      <label>Phone or WhatsApp <small>(optional)</small><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label>What do you need?<select name="need"><option>New website</option><option>Website redesign</option><option>Landing page</option><option>Online store</option><option>Web app or system</option><option>Learning site (LMS)</option><option selected>Not sure yet</option></select></label>
+      <label>When do you want to start?<select name="start"><option>As soon as possible</option><option>In 1 to 3 months</option><option selected>Just exploring</option></select></label>
+      <label>Current website <small>(optional)</small><input name="site" inputmode="url" autocomplete="url" maxlength="200"></label>
+      <label>Budget <small>(optional)</small><input name="budget" maxlength="100"></label>
+      <label class="all">About your project<textarea name="details" rows="5" maxlength="1500" required></textarea></label>
+      <label class="hp" aria-hidden="true">Fax<input name="fax" tabindex="-1" autocomplete="off"></label>
+      <label class="all tick"><input name="consent" type="checkbox" value="yes" required><span>You may contact me about this project and keep my answers for it.</span></label>
+      <div class="all"><p id="said" role="alert"></p><button class="btn solid">Send my project</button></div>
+    </form>
+    <div id="sent" tabindex="-1" hidden><h3>Your Project Is On Its Way</h3><p>Thank you. I have your answers and will reply by email.</p></div>
+  </div>
+</section>
 </main>
 
 <footer id="contact">
@@ -371,6 +420,27 @@ document.getElementById("projects").innerHTML = projects.map(p => `
       p.url ? `<a class="url" href="${p.url}" target="_blank" rel="noopener">Visit ${p.name}</a>`
       : p.private ? "" : '<span class="url pending">Link coming soon</span>'}</div>
   </article>`).join("");
+
+// The intake form. Answers go to Lattivo Studio, never into this public page.
+const form = document.getElementById("intake"), said = document.getElementById("said");
+form.addEventListener("input", e => e.target.removeAttribute("aria-invalid"));
+form.addEventListener("submit", async e => {
+  e.preventDefault(); said.textContent = "";
+  for (const [k, text] of [["name", "Add your name."], ["email", "Add an email address I can reply to."], ["details", "Tell me about your project."], ["consent", "Tick the box so I may contact you."]]) {
+    const f = form.elements[k];
+    if (!f.checkValidity() || (k !== "consent" && !f.value.trim())) { said.textContent = text; f.setAttribute("aria-invalid", "true"); f.focus(); return; }
+  }
+  const b = form.querySelector("button"); b.disabled = true; b.textContent = "Sending";
+  try {
+    const r = await fetch("https://lattivo.thevirtualcircle.workers.dev/api/project", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(d.error), {shown: r.status === 422 || r.status === 429});
+    form.hidden = true; const s = document.getElementById("sent"); s.hidden = false; s.focus();
+  } catch (x) {
+    said.textContent = x.shown ? x.message : "Your answers didn’t go through. Try again, or use the Email me button below.";
+  }
+  b.disabled = false; b.textContent = "Send my project";
+});
 </script>
 </body>
 </html>
