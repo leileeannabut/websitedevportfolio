@@ -267,7 +267,7 @@ nav .admin:hover{background:#10283d;color:#fff;text-decoration:none}
 #intake .hp{position:absolute;left:-9999px}
 #said{color:#b3261e;font-weight:700}
 #said:not(:empty){margin-bottom:16px}
-#intake .btn{cursor:pointer;margin:0}
+#intake .btn{cursor:pointer;margin:0;font-family:inherit}
 #intake .btn:disabled{opacity:.6;cursor:default}
 #sent{text-align:center}
 #sent h3{font-size:2.4rem;margin-bottom:10px}
@@ -423,7 +423,7 @@ document.getElementById("projects").innerHTML = projects.map(p => `
 
 // The intake form. Answers go to Lattivo Studio, never into this public page.
 const form = document.getElementById("intake"), said = document.getElementById("said");
-form.addEventListener("input", e => e.target.removeAttribute("aria-invalid"));
+form.addEventListener("input", e => { e.target.removeAttribute("aria-invalid"); said.textContent = ""; });
 form.addEventListener("submit", async e => {
   e.preventDefault(); said.textContent = "";
   for (const [k, text] of [["name", "Add your name."], ["email", "Add an email address I can reply to."], ["details", "Tell me about your project."], ["consent", "Tick the box so I may contact you."]]) {
