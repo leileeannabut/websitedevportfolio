@@ -230,14 +230,15 @@ html{overflow-x:hidden}
 .hero>.badge{right:calc(var(--gut) + var(--inset) - 34px)}
 }
 @media(min-width:1000px){
-#projects{grid-template-columns:repeat(2,minmax(0,1fr))}
-#projects .row:first-child{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:56px}
+#projects{display:flex;flex-wrap:wrap;justify-content:center}
+#projects .row{flex:0 0 calc((100% - 37px)/2)}
+#projects .row:first-child{flex-basis:100%;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:56px}
 #projects .row:first-child>.shot{grid-column:1;grid-row:1/3;margin:0}
 #projects .row:first-child>.shot+div{align-self:end}
 #projects .row:first-child .screen{aspect-ratio:16/9}
 }
 @media(min-width:1700px){
-#projects{grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 28px}
+#projects .row:not(:first-child){flex-basis:calc((100% - 109px)/4)}
 .hero h1.name{font-size:clamp(7.2rem,7.4vw,10rem)}
 }
 #about p{max-width:76ch}
