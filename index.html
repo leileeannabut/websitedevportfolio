@@ -332,6 +332,14 @@ nav .admin:hover{background:#10283d;color:#fff;text-decoration:none}
   <div class="protos" id="protos"></div>
 </section>
 
+<section class="band" id="lsh">
+  <div class="wrap">
+    <h2>Legal Support Help</h2>
+    <p style="margin:auto;text-align:center">Training platforms and team tools I built for Legal Support Help. They need a sign-in, so here is a look at each one.</p>
+    <div class="protos" id="lshwork" style="margin-top:40px"></div>
+  </div>
+</section>
+
 <section class="wrap" id="services">
   <h2>What I Can Build For You</h2>
   <div class="cols">
@@ -404,6 +412,18 @@ const projects = [
   {name:"Tomo Moto", kind:"Event landing page", text:"Album release party page with RSVP, a Spotify player and the run of show.", url:"https://tomo-moto-landing-page.eh2homes.workers.dev/#the-night"},
   {name:"Growth OS", kind:"Web app for virtual assistants", text:"My web app built for virtual assistants.", url:"https://thevirtualcircle-freelancegrowthos.thevirtualcircle.workers.dev/"}
 ];
+// Legal Support Help work. These need a sign-in, so they show a screenshot and no link
+const lsh = [
+  {name:"LSH Nexus", text:"Learning hub for legal support trainees, with guided modules, recorded lectures and progress tracking."},
+  {name:"LSH Training Courses", text:"Sign-on courses opened from Nexus, from case management and EA/PA to business, family and mass tort law."},
+  {name:"LSH Atlas", text:"SOPs, training videos and know-how from the LSH virtual assistant community."},
+  {name:"LSH CommX", text:"Training phone for reception, calendar and intake mock calls, recorded and graded."},
+  {name:"TrainerPulse", text:"Workspace for the training team, with attendance, scores, a calendar and surveys."},
+  {name:"TalentFlow HR", text:"HR workspace for job applications and their files."},
+  {name:"LSH LeadEngine", text:"Team workspace for finding and tracking leads."},
+  {name:"LSH HR Mock Calls", text:"Practice interview calls for applicants, with a live or AI caller."},
+  {name:"VA Life Bingo", text:"Party game for the 2026 LSH VA Awards Night, with a different card for every guest."}
+];
 // Add each Lattivo prototype's name, one-line description and address
 const prototypes = [
   {name:"Front Desk", text:"Appointments, clients and online booking for salons and other appointment businesses.", url:"https://lattivo.thevirtualcircle.workers.dev/demos/front-desk.html"},
@@ -414,6 +434,8 @@ const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""
 document.getElementById("protos").innerHTML = prototypes.map(p => `
   <article class="proto"><figure class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="shots/${slug(p.name)}.jpg" alt="Screenshot of ${p.name}" loading="lazy" onerror="this.closest('figure').remove()"></div></figure><h3>${p.name}</h3><p>${p.text}</p>${
     p.url ? `<a class="url" href="${p.url}" target="_blank" rel="noopener">View prototype</a>` : '<span class="url pending">Link coming soon</span>'}</article>`).join("");
+document.getElementById("lshwork").innerHTML = lsh.map(p => `
+  <article class="proto"><figure class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="shots/${slug(p.name)}.jpg" alt="Screenshot of ${p.name}" loading="lazy" onerror="this.closest('figure').remove()"></div></figure><h3>${p.name}</h3><p>${p.text}</p></article>`).join("");
 document.getElementById("projects").innerHTML = projects.map(p => `
   <article class="row">
     ${p.private ? "" : `<figure class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#eef6fb"/><circle cx="262" cy="52" r="54" fill="#f6dc85"/><path d="M0 150Q80 95 165 135T320 112V180H0Z" fill="#9fd2ee"/><path d="M0 172Q100 128 200 160T320 150V180H0Z" fill="#14567f"/><rect x="24" y="32" width="130" height="14" rx="7" fill="#10283d"/><rect x="24" y="56" width="96" height="8" rx="4" fill="#4a6073"/><rect x="24" y="76" width="62" height="20" rx="10" fill="#e9b92f"/></svg><img src="shots/${slug(p.name)}.jpg" alt="Screenshot of ${p.name}" loading="lazy" onerror="this.remove()"></div></figure>`}
