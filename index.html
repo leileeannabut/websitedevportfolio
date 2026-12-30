@@ -217,12 +217,16 @@ body{background:linear-gradient(120deg,#e3f3fd,#fffdf6 25%,#fff3c4 40%,#fdfeff 5
 .b2{animation-delay:.3s}.b3{animation-delay:.6s}.b4{animation-delay:.9s}.b5{animation-delay:1.2s}.b6{animation-delay:1.45s}.b7{animation-delay:1.8s}
 @keyframes build{0%{opacity:0;transform:translateY(24px) scale(.92)}12%,88%{opacity:1;transform:none}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.b{animation:none}}
+/* preview photos */
+.proto>.shot{margin:0 0 20px;border:1px solid #c9dbe8;border-radius:14px;overflow:hidden}
+.screen img{background:#eef6fb}
 /* full width */
 :root{--gut:clamp(26px,4.2vw,96px);--inset:clamp(14px,4vw,110px)}
 html{overflow-x:hidden}
 .wrap,section.wrap{max-width:none;padding-inline:var(--gut)}
 #lattivo{max-width:none;margin:0;padding:96px var(--gut);border-inline-width:0;border-radius:0}
 #services{padding-inline:var(--gut)}
+.protos{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .stage{max-width:none;max-height:78vh}
 .clip{width:auto;max-width:100%;max-height:78vh}
 @media(min-width:681px){
@@ -355,10 +359,10 @@ const prototypes = [
   {name:"Table Side", text:"Restaurant floor, kitchen screen and split bills.", url:"https://lattivo.thevirtualcircle.workers.dev/demos/table-side.html"},
   {name:"Paper Trail", text:"Quotes that turn into invoices, with payments and overdue balances.", url:"https://lattivo.thevirtualcircle.workers.dev/demos/paper-trail.html"}
 ];
-document.getElementById("protos").innerHTML = prototypes.map(p => `
-  <article class="proto"><h3>${p.name}</h3><p>${p.text}</p>${
-    p.url ? `<a class="url" href="${p.url}" target="_blank" rel="noopener">View prototype</a>` : '<span class="url pending">Link coming soon</span>'}</article>`).join("");
 const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+document.getElementById("protos").innerHTML = prototypes.map(p => `
+  <article class="proto"><figure class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="shots/${slug(p.name)}.jpg" alt="Screenshot of ${p.name}" loading="lazy" onerror="this.closest('figure').remove()"></div></figure><h3>${p.name}</h3><p>${p.text}</p>${
+    p.url ? `<a class="url" href="${p.url}" target="_blank" rel="noopener">View prototype</a>` : '<span class="url pending">Link coming soon</span>'}</article>`).join("");
 document.getElementById("projects").innerHTML = projects.map(p => `
   <article class="row">
     ${p.private ? "" : `<figure class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#eef6fb"/><circle cx="262" cy="52" r="54" fill="#f6dc85"/><path d="M0 150Q80 95 165 135T320 112V180H0Z" fill="#9fd2ee"/><path d="M0 172Q100 128 200 160T320 150V180H0Z" fill="#14567f"/><rect x="24" y="32" width="130" height="14" rx="7" fill="#10283d"/><rect x="24" y="56" width="96" height="8" rx="4" fill="#4a6073"/><rect x="24" y="76" width="62" height="20" rx="10" fill="#e9b92f"/></svg><img src="shots/${slug(p.name)}.jpg" alt="Screenshot of ${p.name}" loading="lazy" onerror="this.remove()"></div></figure>`}
