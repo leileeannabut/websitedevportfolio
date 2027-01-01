@@ -257,8 +257,10 @@ html{overflow-x:hidden}
 /* agency work */
 #agency h2,#agency>p{text-align:center}
 #agency h2::after,#agency>p{margin-inline:auto}
-#agency .wide{margin-top:40px}
-#agency .wide .shot img{display:block;width:100%;height:auto}
+#agency .wide,#lattivo .wide{margin-top:40px}
+#lattivo .best{font-size:.88em;line-height:1.45;border-top:1px solid #cfdbe6;padding-top:12px}
+#lattivo .best b{display:block}
+#agency .wide .shot img,#lattivo .wide .shot img{display:block;width:100%;height:auto}
 #tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 36px;margin-top:18px}
 #tracks strong{display:block;font-weight:700}
 #tracks p{max-width:none}
@@ -369,6 +371,13 @@ nav .admin:hover{background:#10283d;color:#fff;text-decoration:none}
   <h3 style="margin-top:40px">Prototypes</h3>
   <p>24 systems, set up for 140 kinds of business. Each has an Admin side for the owner and a Staff side for the team. Open one and try it.</p>
   <div class="protos" id="protos"></div>
+  <h3 style="margin-top:64px">Behind The Scenes</h3>
+  <p>I also built the office that runs the business. It stays private, so here is a look at it with an example client.</p>
+  <article class="proto wide">
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="shots/lattivo-studio.jpg" width="1280" height="426" alt="Screenshot of the Lattivo Studio dashboard with the next step for an example client" loading="lazy"></figure>
+    <h3>Lattivo Studio</h3>
+    <p>One place for the whole client journey: inquiries, calls, contracts, invoices and the monthly retainer. My step-by-step client process is built in, so the dashboard always shows what to do next for each client. It also finds leads and can send each one an email with a demo made for their trade, in 48 kinds of business.</p>
+  </article>
 </section>
 
 <section class="wrap" id="services">
@@ -460,36 +469,36 @@ const tracks = {
   "Cross-practice": "Mass Tort, Business Law, Estate Planning Law, Family Law, Immigration Law, Intellectual Property Law, Real Estate Law",
   "Beyond-legal skills": "Executive/Personal Assistant, Communication Mastery, Client Matching Essentials, AI Proficiency, Bookkeeping, Website Management, Social Media Management, Staff CLE"
 };
-// Add each Lattivo prototype's name, one-line description and address
+// Add each Lattivo prototype's name, one-line description, who it is best for, and address
 const prototypes = [
-  {name:"LattiSlot", text:"Appointments, clients and online booking for salons and other appointment businesses.", url:"https://lattivo.pages.dev/demos/front-desk.html"},
-  {name:"LattiBill", text:"Quotes that turn into invoices, with payments and overdue balances.", url:"https://lattivo.pages.dev/demos/paper-trail.html"},
-  {name:"LattiTill", text:"Point of sale and stock.", url:"https://lattivo.pages.dev/demos/counter.html"},
-  {name:"LattiCrew", text:"Jobs, crews and weekly pay.", url:"https://lattivo.pages.dev/demos/crew-board.html"},
-  {name:"LattiClose", text:"Leads, listings and commissions.", url:"https://lattivo.pages.dev/demos/deal-flow.html"},
-  {name:"LattiBeam", text:"Construction job costing.", url:"https://lattivo.pages.dev/demos/site-book.html"},
-  {name:"LattiClimb", text:"Coaching programs and client portal.", url:"https://lattivo.pages.dev/demos/client-path.html"},
-  {name:"LattiPlate", text:"Restaurant floor, kitchen screen and split bills.", url:"https://lattivo.pages.dev/demos/table-side.html"},
-  {name:"LattiKey", text:"Rooms, check-in and housekeeping.", url:"https://lattivo.pages.dev/demos/key-rack.html"},
-  {name:"LattiLend", text:"Rentals, returns and deposits.", url:"https://lattivo.pages.dev/demos/rental-yard.html"},
-  {name:"LattiDrop", text:"Delivery routes and proof.", url:"https://lattivo.pages.dev/demos/route-runner.html"},
-  {name:"LattiRoll", text:"Attendance, families and fees.", url:"https://lattivo.pages.dev/demos/class-roll.html"},
-  {name:"LattiPass", text:"Members, renewals and events.", url:"https://lattivo.pages.dev/demos/member-house.html"},
-  {name:"LattiBrief", text:"Matters, deadlines and billable time.", url:"https://lattivo.pages.dev/demos/case-file.html"},
-  {name:"LattiForge", text:"Production, materials and true cost.", url:"https://lattivo.pages.dev/demos/workbench.html"},
-  {name:"LattiHire", text:"Hiring, first weeks and time off.", url:"https://lattivo.pages.dev/demos/hire-desk.html"},
-  {name:"LattiStock", text:"Stock in several places, buying and orders out.", url:"https://lattivo.pages.dev/demos/stock-room.html"},
-  {name:"LattiLease", text:"Rent, leases and repairs for landlords.", url:"https://lattivo.pages.dev/demos/lease-book.html"},
-  {name:"LattiFix", text:"Repair tickets, parts and warranties.", url:"https://lattivo.pages.dev/demos/repair-bench.html"},
-  {name:"LattiFest", text:"Event guests, suppliers and the plan for the day.", url:"https://lattivo.pages.dev/demos/event-book.html"},
-  {name:"LattiFleet", text:"Company vehicles, services and papers.", url:"https://lattivo.pages.dev/demos/fleet-yard.html"},
-  {name:"LattiGrow", text:"Fields, harvests and sales.", url:"https://lattivo.pages.dev/demos/field-book.html"},
-  {name:"LattiGive", text:"Donations, donors and grants.", url:"https://lattivo.pages.dev/demos/gift-book.html"},
-  {name:"LattiHelp", text:"Customer questions, answers and scores.", url:"https://lattivo.pages.dev/demos/help-desk.html"}
+  {name:"LattiSlot", text:"Appointments, clients and online booking for salons and other appointment businesses.", best:"Salons, clinics, dentists and gyms", url:"https://lattivo.pages.dev/demos/front-desk.html"},
+  {name:"LattiBill", text:"Quotes that turn into invoices, with payments and overdue balances.", best:"Trades, landscaping, accounting and IT support", url:"https://lattivo.pages.dev/demos/paper-trail.html"},
+  {name:"LattiTill", text:"Point of sale and stock.", best:"Shops and markets", url:"https://lattivo.pages.dev/demos/counter.html"},
+  {name:"LattiCrew", text:"Jobs, crews and weekly pay.", best:"Cleaning, security and home care", url:"https://lattivo.pages.dev/demos/crew-board.html"},
+  {name:"LattiClose", text:"Leads, listings and commissions.", best:"Real estate, mortgage and insurance", url:"https://lattivo.pages.dev/demos/deal-flow.html"},
+  {name:"LattiBeam", text:"Construction job costing.", best:"Builders and remodelers", url:"https://lattivo.pages.dev/demos/site-book.html"},
+  {name:"LattiClimb", text:"Coaching programs and client portal.", best:"Coaches and trainers", url:"https://lattivo.pages.dev/demos/client-path.html"},
+  {name:"LattiPlate", text:"Restaurant floor, kitchen screen and split bills.", best:"Restaurants, cafés and catering", url:"https://lattivo.pages.dev/demos/table-side.html"},
+  {name:"LattiKey", text:"Rooms, check-in and housekeeping.", best:"Hotels and guesthouses", url:"https://lattivo.pages.dev/demos/key-rack.html"},
+  {name:"LattiLend", text:"Rentals, returns and deposits.", best:"Tool, party and car rental", url:"https://lattivo.pages.dev/demos/rental-yard.html"},
+  {name:"LattiDrop", text:"Delivery routes and proof.", best:"Delivery and moving", url:"https://lattivo.pages.dev/demos/route-runner.html"},
+  {name:"LattiRoll", text:"Attendance, families and fees.", best:"Childcare, dance, music and tutoring", url:"https://lattivo.pages.dev/demos/class-roll.html"},
+  {name:"LattiPass", text:"Members, renewals and events.", best:"Churches, clubs and associations", url:"https://lattivo.pages.dev/demos/member-house.html"},
+  {name:"LattiBrief", text:"Matters, deadlines and billable time.", best:"Law firms, architects and designers", url:"https://lattivo.pages.dev/demos/case-file.html"},
+  {name:"LattiForge", text:"Production, materials and true cost.", best:"Bakeries, print shops and furniture makers", url:"https://lattivo.pages.dev/demos/workbench.html"},
+  {name:"LattiHire", text:"Hiring, first weeks and time off.", best:"Staffing agencies and growing teams", url:"https://lattivo.pages.dev/demos/hire-desk.html"},
+  {name:"LattiStock", text:"Stock in several places, buying and orders out.", best:"Wholesalers and warehouses", url:"https://lattivo.pages.dev/demos/stock-room.html"},
+  {name:"LattiLease", text:"Rent, leases and repairs for landlords.", best:"Landlords, property managers and self storage", url:"https://lattivo.pages.dev/demos/lease-book.html"},
+  {name:"LattiFix", text:"Repair tickets, parts and warranties.", best:"Car, phone and appliance repair", url:"https://lattivo.pages.dev/demos/repair-bench.html"},
+  {name:"LattiFest", text:"Event guests, suppliers and the plan for the day.", best:"Event and wedding planners", url:"https://lattivo.pages.dev/demos/event-book.html"},
+  {name:"LattiFleet", text:"Company vehicles, services and papers.", best:"Trucking, shuttles and company vehicles", url:"https://lattivo.pages.dev/demos/fleet-yard.html"},
+  {name:"LattiGrow", text:"Fields, harvests and sales.", best:"Farms, orchards, vineyards and flowers", url:"https://lattivo.pages.dev/demos/field-book.html"},
+  {name:"LattiGive", text:"Donations, donors and grants.", best:"Charities, animal rescues and museums", url:"https://lattivo.pages.dev/demos/gift-book.html"},
+  {name:"LattiHelp", text:"Customer questions, answers and scores.", best:"Online shops, software and travel", url:"https://lattivo.pages.dev/demos/help-desk.html"}
 ];
 const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 document.getElementById("protos").innerHTML = prototypes.map(p => `
-  <article class="proto"><figure class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="shots/${p.url.split("/").pop().replace(".html","")}.jpg" alt="Screenshot of ${p.name}" loading="lazy" onerror="this.closest('figure').remove()"></div></figure><h3>${p.name}</h3><p>${p.text}</p>${
+  <article class="proto"><figure class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="shots/${p.url.split("/").pop().replace(".html","")}.jpg" alt="Screenshot of ${p.name}" loading="lazy" onerror="this.closest('figure').remove()"></div></figure><h3>${p.name}</h3><p>${p.text}</p><p class="best"><b>Best for</b>${p.best}</p>${
     p.url ? `<a class="url" href="${p.url}" target="_blank" rel="noopener">View prototype</a>` : '<span class="url pending">Link coming soon</span>'}</article>`).join("");
 document.getElementById("tracks").innerHTML = Object.entries(tracks).map(([k, v]) => `<p><strong>${k}</strong>${v}</p>`).join("");
 document.getElementById("agencywork").innerHTML = agency.map(p => `
