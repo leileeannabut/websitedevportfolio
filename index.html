@@ -113,7 +113,11 @@ h1{color:#0b1f31}
 .row:nth-child(even){border-left-color:#e9b92f}
 #lattivo{position:relative;background:linear-gradient(135deg,#0b1f31,#15486b);border-left:10px solid #e9b92f;border-right:10px solid #e9b92f;border-radius:28px;max-width:1040px;margin:70px auto;padding:64px 36px}
 #lattivo h2,#lattivo p,#lattivo>h3{color:#fff}
-#lattivo .proto{background:#fff}
+#lattivo .proto{background:#fff;display:flex;flex-direction:column}
+#lattivo .proto .url{margin-top:auto;align-self:flex-start}
+#lattivo .proto .url:not(.pending){background:#1f4fd8;border-color:#1f4fd8;color:#fff}
+#lattivo .proto .url:not(.pending):hover,#lattivo .proto .url:not(.pending):focus-visible{background:#ffc83d;border-color:#ffc83d;color:#10283d}
+#lattivo .proto p{margin-bottom:18px}
 #lattivo .proto p,#lattivo .proto h3{color:#10283d}
 #lattivo .btn.solid{background:linear-gradient(135deg,#f9e59b,#d9ad35);color:#10283d;border-color:#e9c65a}
 .cols>div{background:#fff;border-left:8px solid #14567f;border-top-width:1px;border-top-color:#c9dbe8}
@@ -450,25 +454,25 @@ const tracks = {
 };
 // Add each Lattivo prototype's name, one-line description and address
 const prototypes = [
-  {name:"Front Desk", text:"Appointments, clients and online booking for salons and other appointment businesses.", url:"https://lattivo.pages.dev/demos/front-desk.html"},
-  {name:"Paper Trail", text:"Quotes that turn into invoices, with payments and overdue balances.", url:"https://lattivo.pages.dev/demos/paper-trail.html"},
-  {name:"Counter", text:"Point of sale and stock.", url:"https://lattivo.pages.dev/demos/counter.html"},
-  {name:"Crew Board", text:"Jobs, crews and weekly pay.", url:"https://lattivo.pages.dev/demos/crew-board.html"},
-  {name:"Deal Flow", text:"Leads, listings and commissions.", url:"https://lattivo.pages.dev/demos/deal-flow.html"},
-  {name:"Site Book", text:"Construction job costing.", url:"https://lattivo.pages.dev/demos/site-book.html"},
-  {name:"Client Path", text:"Coaching programs and client portal.", url:"https://lattivo.pages.dev/demos/client-path.html"},
-  {name:"Table Side", text:"Restaurant floor, kitchen screen and split bills.", url:"https://lattivo.pages.dev/demos/table-side.html"},
-  {name:"Key Rack", text:"Rooms, check-in and housekeeping.", url:"https://lattivo.pages.dev/demos/key-rack.html"},
-  {name:"Rental Yard", text:"Rentals, returns and deposits.", url:"https://lattivo.pages.dev/demos/rental-yard.html"},
-  {name:"Route Runner", text:"Delivery routes and proof.", url:"https://lattivo.pages.dev/demos/route-runner.html"},
-  {name:"Class Roll", text:"Attendance, families and fees.", url:"https://lattivo.pages.dev/demos/class-roll.html"},
-  {name:"Member House", text:"Members, renewals and events.", url:"https://lattivo.pages.dev/demos/member-house.html"},
-  {name:"Case File", text:"Matters, deadlines and billable time.", url:"https://lattivo.pages.dev/demos/case-file.html"},
-  {name:"Workbench", text:"Production, materials and true cost.", url:"https://lattivo.pages.dev/demos/workbench.html"}
+  {name:"LattiSlot", text:"Appointments, clients and online booking for salons and other appointment businesses.", url:"https://lattivo.pages.dev/demos/front-desk.html"},
+  {name:"LattiBill", text:"Quotes that turn into invoices, with payments and overdue balances.", url:"https://lattivo.pages.dev/demos/paper-trail.html"},
+  {name:"LattiTill", text:"Point of sale and stock.", url:"https://lattivo.pages.dev/demos/counter.html"},
+  {name:"LattiCrew", text:"Jobs, crews and weekly pay.", url:"https://lattivo.pages.dev/demos/crew-board.html"},
+  {name:"LattiClose", text:"Leads, listings and commissions.", url:"https://lattivo.pages.dev/demos/deal-flow.html"},
+  {name:"LattiBeam", text:"Construction job costing.", url:"https://lattivo.pages.dev/demos/site-book.html"},
+  {name:"LattiClimb", text:"Coaching programs and client portal.", url:"https://lattivo.pages.dev/demos/client-path.html"},
+  {name:"LattiPlate", text:"Restaurant floor, kitchen screen and split bills.", url:"https://lattivo.pages.dev/demos/table-side.html"},
+  {name:"LattiKey", text:"Rooms, check-in and housekeeping.", url:"https://lattivo.pages.dev/demos/key-rack.html"},
+  {name:"LattiLend", text:"Rentals, returns and deposits.", url:"https://lattivo.pages.dev/demos/rental-yard.html"},
+  {name:"LattiDrop", text:"Delivery routes and proof.", url:"https://lattivo.pages.dev/demos/route-runner.html"},
+  {name:"LattiRoll", text:"Attendance, families and fees.", url:"https://lattivo.pages.dev/demos/class-roll.html"},
+  {name:"LattiPass", text:"Members, renewals and events.", url:"https://lattivo.pages.dev/demos/member-house.html"},
+  {name:"LattiBrief", text:"Matters, deadlines and billable time.", url:"https://lattivo.pages.dev/demos/case-file.html"},
+  {name:"LattiForge", text:"Production, materials and true cost.", url:"https://lattivo.pages.dev/demos/workbench.html"}
 ];
 const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 document.getElementById("protos").innerHTML = prototypes.map(p => `
-  <article class="proto"><figure class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="shots/${slug(p.name)}.jpg" alt="Screenshot of ${p.name}" loading="lazy" onerror="this.closest('figure').remove()"></div></figure><h3>${p.name}</h3><p>${p.text}</p>${
+  <article class="proto"><figure class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="shots/${p.url.split("/").pop().replace(".html","")}.jpg" alt="Screenshot of ${p.name}" loading="lazy" onerror="this.closest('figure').remove()"></div></figure><h3>${p.name}</h3><p>${p.text}</p>${
     p.url ? `<a class="url" href="${p.url}" target="_blank" rel="noopener">View prototype</a>` : '<span class="url pending">Link coming soon</span>'}</article>`).join("");
 document.getElementById("tracks").innerHTML = Object.entries(tracks).map(([k, v]) => `<p><strong>${k}</strong>${v}</p>`).join("");
 document.getElementById("agencywork").innerHTML = agency.map(p => `
