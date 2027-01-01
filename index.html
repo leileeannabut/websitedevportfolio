@@ -291,7 +291,7 @@ nav .admin:hover{background:#10283d;color:#fff;text-decoration:none}
 <div class="top">
 <nav class="wrap">
   <b>Lei Lee Ann Grospe Abut</b>
-  <div><a href="#work">Work</a><a href="#agency">Agency</a><a href="#lattivo">Lattivo</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#start">Start a project</a><a class="admin" href="https://lattivo.thevirtualcircle.workers.dev/studio.html#website" target="_blank" rel="noopener">Admin</a></div>
+  <div><a href="#work">Work</a><a href="#agency">Agency</a><a href="#lattivo">Lattivo</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#start">Start a project</a><a class="admin" href="https://lattivo.pages.dev/studio.html#website" target="_blank" rel="noopener">Admin</a></div>
 </nav>
 
 <header class="wrap hero">
@@ -353,8 +353,9 @@ nav .admin:hover{background:#10283d;color:#fff;text-decoration:none}
 <section class="wrap" id="lattivo">
   <h2>Lattivo Business Solutions</h2>
   <p>My own business: ready-made and personalized business systems, plus systems integration, for small businesses.</p>
-  <p style="margin-top:22px"><a class="btn solid" href="https://lattivo.thevirtualcircle.workers.dev/" target="_blank" rel="noopener">Visit Lattivo</a></p>
+  <p style="margin-top:22px"><a class="btn solid" href="https://lattivo.pages.dev/" target="_blank" rel="noopener">Visit Lattivo</a></p>
   <h3 style="margin-top:40px">Prototypes</h3>
+  <p>15 systems, set up for 104 kinds of business. Each has an Admin side for the owner and a Staff side for the team. Open one and try it.</p>
   <div class="protos" id="protos"></div>
 </section>
 
@@ -449,9 +450,21 @@ const tracks = {
 };
 // Add each Lattivo prototype's name, one-line description and address
 const prototypes = [
-  {name:"Front Desk", text:"Appointments, clients and online booking for salons and other appointment businesses.", url:"https://lattivo.thevirtualcircle.workers.dev/demos/front-desk.html"},
-  {name:"Table Side", text:"Restaurant floor, kitchen screen and split bills.", url:"https://lattivo.thevirtualcircle.workers.dev/demos/table-side.html"},
-  {name:"Paper Trail", text:"Quotes that turn into invoices, with payments and overdue balances.", url:"https://lattivo.thevirtualcircle.workers.dev/demos/paper-trail.html"}
+  {name:"Front Desk", text:"Appointments, clients and online booking for salons and other appointment businesses.", url:"https://lattivo.pages.dev/demos/front-desk.html"},
+  {name:"Paper Trail", text:"Quotes that turn into invoices, with payments and overdue balances.", url:"https://lattivo.pages.dev/demos/paper-trail.html"},
+  {name:"Counter", text:"Point of sale and stock.", url:"https://lattivo.pages.dev/demos/counter.html"},
+  {name:"Crew Board", text:"Jobs, crews and weekly pay.", url:"https://lattivo.pages.dev/demos/crew-board.html"},
+  {name:"Deal Flow", text:"Leads, listings and commissions.", url:"https://lattivo.pages.dev/demos/deal-flow.html"},
+  {name:"Site Book", text:"Construction job costing.", url:"https://lattivo.pages.dev/demos/site-book.html"},
+  {name:"Client Path", text:"Coaching programs and client portal.", url:"https://lattivo.pages.dev/demos/client-path.html"},
+  {name:"Table Side", text:"Restaurant floor, kitchen screen and split bills.", url:"https://lattivo.pages.dev/demos/table-side.html"},
+  {name:"Key Rack", text:"Rooms, check-in and housekeeping.", url:"https://lattivo.pages.dev/demos/key-rack.html"},
+  {name:"Rental Yard", text:"Rentals, returns and deposits.", url:"https://lattivo.pages.dev/demos/rental-yard.html"},
+  {name:"Route Runner", text:"Delivery routes and proof.", url:"https://lattivo.pages.dev/demos/route-runner.html"},
+  {name:"Class Roll", text:"Attendance, families and fees.", url:"https://lattivo.pages.dev/demos/class-roll.html"},
+  {name:"Member House", text:"Members, renewals and events.", url:"https://lattivo.pages.dev/demos/member-house.html"},
+  {name:"Case File", text:"Matters, deadlines and billable time.", url:"https://lattivo.pages.dev/demos/case-file.html"},
+  {name:"Workbench", text:"Production, materials and true cost.", url:"https://lattivo.pages.dev/demos/workbench.html"}
 ];
 const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 document.getElementById("protos").innerHTML = prototypes.map(p => `
@@ -480,7 +493,7 @@ form.addEventListener("submit", async e => {
   }
   const b = form.querySelector("button"); b.disabled = true; b.textContent = "Sending";
   try {
-    const r = await fetch("https://lattivo.thevirtualcircle.workers.dev/api/project", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+    const r = await fetch("https://lattivo.pages.dev/api/project", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(Object.fromEntries(new FormData(form)))});
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw Object.assign(new Error(d.error), {shown: r.status === 422 || r.status === 429});
     form.hidden = true; const s = document.getElementById("sent"); s.hidden = false; s.focus();
